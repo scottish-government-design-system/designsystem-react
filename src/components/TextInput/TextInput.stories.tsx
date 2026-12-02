@@ -7,6 +7,7 @@ const meta = {
     title: 'Components/Text input',
     component: TextInput,
     argTypes: {
+        afterContent: { type: 'string' },
         buttonIcon: {
             control: { type: 'select' },
             description: 'Name of the icon to use',
@@ -19,8 +20,9 @@ const meta = {
         },
         countThreshold: argTypes.countThreshold(),
         currencySymbol: {
-            description: 'Currency symbol to use (default is \'£\')',
-            type: 'string'
+            description: 'Text to show before user data. Intended for currency symbols. Will not behave well with multiple characters.',
+            control: { type: 'select' },
+            options: ['£', '$', '€', '¥', '₹', 'C$', 'CHF'],
         },
         errorMessage: argTypes.errorMessage(),
         hasButton: {
@@ -68,11 +70,16 @@ export const Default: Story = {
 
 export const KitchenSink: Story = {
     args: {
+        afterContent: 'per kg',
+        buttonIcon: 'Search',
+        buttonText: 'Search',
         countThreshold: 50,
         errorMessage: 'This field is required',
+        hasButton: true,
         hasError: true,
         hintText: 'Please enter your first or given name',
         id: 'kitchensink',
+        isCurrency: true,
         maxlength: 20,
         value: 'Cholmondley',
         width: 'fixed-20'
@@ -84,7 +91,7 @@ export const Currency: Story = {
         currencySymbol: '$',
         id: 'price',
         isCurrency: true,
-        label: 'Price per unit',
+        label: 'Price per unit, in dollars',
         placeholder: '0.00',
         step: '.01',
         type: 'number',
@@ -100,6 +107,34 @@ export const WithButton: Story = {
         id: 'withbutton'
     }
 }
+
+export const WithCharacterCount: Story = {
+    name: 'With character count',
+    args: {
+        id: 'character-count',
+        maxlength: 20,
+        width: 'fixed-20'
+    },
+    parameters: {
+        docs: {
+            story: { autoplay: true },
+        }
+    }
+};
+
+export const WithAfterContent: Story = {
+    name: 'With after content',
+    args: {
+        label: 'Units per kilogram',
+        id: 'unit-detail',
+        afterContent: 'per kg'
+    },
+    parameters: {
+        docs: {
+            story: { autoplay: true },
+        }
+    }
+};
 
 export const Blur: Story = {
     args: {

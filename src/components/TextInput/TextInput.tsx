@@ -8,6 +8,7 @@ import { TextInputProps } from './types';
 import clsx from 'clsx';
 
 const TextInput = ({
+    afterContent,
     buttonIcon,
     buttonText,
     className,
@@ -33,11 +34,6 @@ const TextInput = ({
     const errorMessageId = `error-message-${id}`;
     const hintTextId = `hint-text-${id}`;
     const ref = useRef(null);
-    const inputWrapperClasses = clsx(
-        hasButton && 'ds_input__wrapper',
-        hasButton && 'ds_input__wrapper--has-icon',
-        isCurrency && 'ds_currency-wrapper'
-    );
     const describedbys: string[] = [];
 
     if (hintText) { describedbys.push(hintTextId) };
@@ -71,11 +67,12 @@ const TextInput = ({
             {hintText && <HintText id={hintTextId}>{hintText}</HintText>}
             {errorMessage && <ErrorMessage id={errorMessageId}>{errorMessage}</ErrorMessage>}
             <ConditionalWrapper
-                condition={hasButton || typeof isCurrency !== 'undefined' && isCurrency}
-                wrapper={(children: React.JSX.Element) => <div className={inputWrapperClasses} data-symbol={currencySymbol}>{children}</div>}
+                condition={hasButton || isCurrency || !!afterContent}
+                wrapper={(children: React.JSX.Element) => <div className="ds_input-wrapper">{children}</div>}
             >
+                {isCurrency && <span className="ds_input-wrapper__symbol">{currencySymbol || '£'}</span>}
                 <input
-                    aria-describedby={describedbys.join(' ')}
+                    aria-describedby={describedbys.length ? describedbys.join(' ') : false}
                     aria-invalid={hasError}
                     className={clsx([
                         'ds_input',
@@ -94,6 +91,7 @@ const TextInput = ({
                     {...props}
                 />
                 {hasButton && (buttonText || buttonIcon) && <Button isIconOnly icon={buttonIcon}>{buttonText}</Button>}
+                {afterContent && <span className="ds_input-wrapper__after" aria-hidden="true">{ afterContent }</span>}
             </ConditionalWrapper>
         </ConditionalWrapper>
     );

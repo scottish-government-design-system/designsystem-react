@@ -1,6 +1,7 @@
 import { IconName, InputWidth, TextInputBase } from '../../shared-types';
 
 export interface TextInputProps extends TextInputBase<HTMLInputElement> {
+    afterContent?: string
     buttonIcon?: IconName;
     buttonText?: string;
     className?: string;

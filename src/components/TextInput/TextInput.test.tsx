@@ -108,7 +108,7 @@ test('text input with currency', () => {
     const textInputWrapper = textInput.parentElement;
 
     expect(textInputWrapper?.tagName).toEqual('DIV')
-    expect(textInputWrapper).toHaveClass('ds_currency-wrapper');
+    expect(textInputWrapper).toHaveClass('ds_input-wrapper');
     expect(textInputWrapper).not.toHaveAttribute('data-symbol');
 });
 
@@ -126,8 +126,9 @@ test('text input with custom currency symbol', () => {
 
     const textInput = screen.getByRole('textbox');
     const textInputWrapper = textInput.parentElement;
+    const currencySymbolElement = textInputWrapper?.querySelector('.ds_input-wrapper__symbol');
 
-    expect(textInputWrapper).toHaveAttribute('data-symbol', CURRENCY_SYMBOL);
+    expect(currencySymbolElement?.textContent).toEqual(CURRENCY_SYMBOL);
 });
 
 test('text input with button', () => {
@@ -150,7 +151,7 @@ test('text input with button', () => {
     const buttonTextElement = within(button).getByText(BUTTON_TEXT);
     const buttonIconElement = within(button).getByRole('img', { hidden: true });
 
-    expect(textInputWrapper).toHaveClass('ds_input__wrapper', 'ds_input__wrapper--has-icon ');
+    expect(textInputWrapper).toHaveClass('ds_input-wrapper');
 
     expect(button).toBeInTheDocument();
     expect(button).toHaveClass('ds_button');
@@ -178,6 +179,27 @@ test('text input with hint text', () => {
 
     expect(hintTextEl).toBeInTheDocument();
     expect(textInput).toHaveAttribute('aria-describedby', hintTextEl.id);
+});
+
+test('text input with \'after\' content', () => {
+    const AFTER_CONTENT = 'per kg';
+
+    render(
+        <TextInput
+            id={INPUT_ID}
+            label={LABEL_TEXT}
+            afterContent={AFTER_CONTENT}
+        />
+    );
+
+    const textInput = screen.getByRole('textbox');
+    const textInputWrapper = textInput.parentElement;
+    const afterContentElement = textInputWrapper?.querySelector('.ds_input-wrapper__after');
+
+    expect(textInputWrapper).toHaveClass('ds_input-wrapper');
+    expect(afterContentElement).toBeInTheDocument();
+    expect(afterContentElement).toHaveAttribute('aria-hidden', 'true');
+    expect(afterContentElement?.textContent).toEqual(AFTER_CONTENT);
 });
 
 test('text input with custom name', () => {
